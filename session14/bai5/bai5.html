@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+
+<body>
+
+    <script>
+        let sv_list = [
+            {
+                id: "123",
+                name: "Nguyễn Văn A",
+                age: 20
+            },
+            {
+                id: "456",
+                name: "Nguyễn Thị Ánh B",
+                age: 22
+            },
+            {
+                id: "789",
+                name: "Lưu Thị C",
+                age: 21
+            }
+        ]
+
+        let nhap = prompt(`Nhập vào yêu cầu của bạn: 
+                    1, Thêm sinh viên mới
+                    2, Hiển thị danh sách sinh viên
+                    3, Xóa sinh viên theo ID`);
+
+
+        if (nhap === "1") {
+            let ten = prompt("Nhập tên sinh viên muốn thêm: ");
+            let tuoi = prompt("Nhập tuổi sinh viên muốn thêm: ");
+            let maso = prompt("Nhập mã số sinh viên muốn thêm: ");
+
+            let contact = {
+                id: maso,
+                name: ten,
+                age: tuoi,
+            };
+
+            sv_list.push(contact);
+            inramanhinh();
+
+
+
+        } else if (nhap === "2") {
+            inramanhinh();
+
+
+        } else if (nhap === "3") {
+            let maso = prompt("Nhập mã số sinh viên muốn xóa: ");
+
+            let j = sv_list.findIndex(function (a, b) {
+                return a.id === maso;
+            });
+            if (j === -1) {
+                console.log("Mã số sinh viên " + maso + " không tồn tại!");
+            } else {
+                sv_list.splice(j, 1);
+                inramanhinh();
+
+            }
+
+
+
+        } else {
+            console.log("Bạn đã nhâp sai cú pháp xin hãy nhập lại!")
+        }
+
+
+        function inramanhinh() {
+            console.log("Danh sách sinh viên : ");
+            for (let i in sv_list) {
+                console.log("Mã số sinh viên : ", sv_list[i].id);
+                console.log("Tên sinh viên : ", sv_list[i].name);
+                console.log("Tuổi sinh viên : ", sv_list[i].age);
+                console.log("-----------------");
+
+            }
+        }
+
+
+
+
+    </script>.
+
+</body>
+
+</html>

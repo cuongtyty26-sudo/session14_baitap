@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+</head>
+
+<body>
+
+<script>
+ let original = {
+  name: "Bob",
+  age: 30
+ }
+
+ let copy_original = structuredClone(original);
+ copy_original.name = "Charlie";
+
+ console.log(original);
+ console.log(copy_original);
+
+
+</script>
+</body>
+
+</html>

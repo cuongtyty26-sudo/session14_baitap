@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+</head>
+
+<body>
+<script>
+let book_list = [
+ {
+  id: "123",
+  name: "bookA",
+  author: "nguyễn văn A",
+  year: 2020
+  },
+ {
+  id: "456",
+  name: "sách b",
+  author: "Trần văn B",
+  year: 2022
+ },
+ {
+  id: "789",
+  name: "sách C",
+  author: "Lưu Hương C",
+  year: 2019
+  }
+  ];
+
+while(true) {
+  let nhap = prompt(`Nhập vào yêu cầu của bạn: 
+                    1, Thêm sách mới
+                    2, Hiển thị danh sách sách
+                    3, Tìm sách theo tên
+                    4, Xóa sách theo ID
+                    5, Thoát chương trình`);
+
+
+if (nhap === "1"){
+let id = prompt("nhập ID sách bạn muốn thêm : ");
+let name = prompt("nhập tên sách bạn muốn thêm : ");
+let author = prompt("nhập tác giả sách bạn muốn thêm : ");
+let year = prompt("nhập năm xuất bản sách bạn muốn thêm : ");
+
+let contact = {
+  id: id,
+  name : name,
+  author: author,
+  year: year
+};
+
+book_list.push(contact);
+inramanhinh();
+
+
+} else if (nhap === "2"){
+ inramanhinh();
+
+
+} else if (nhap === "3") {
+ let timkiem = prompt("Nhập tên sách muốn tìm : ");
+ 
+ let i = book_list.findIndex( function(book) {
+  return book.name.toLocaleLowerCase() === timkiem.toLocaleLowerCase();
+});
+ if (i === -1) {
+  console.log("Tên sách này chưa tồn tại trong thư viện!");
+ } else {
+  console.log("tên sách bạn đang tìm là: " + book_list[i].name);
+  console.log("tên sách bạn đang tìm có ID là: " + book_list[i].id);
+  console.log("tên sách bạn đang tìm có tác giả là: " + book_list[i].author);
+  console.log("tên sách bạn đang tìm có năm xuất bản là: " + book_list[i].year);
+ }
+
+
+} else if (nhap === "4") {
+  let id_xoa = prompt("Nhập vào ID sách mà bạn muốn xóa :");
+
+  let j = book_list.findIndex( function(b){
+    return b.id === id_xoa;
+  });
+
+  if (j === -1){
+    console.log("Id sách này không tồn tại!");
+  } else {
+    book_list.splice(j,1);
+    inramanhinh();
+  }
+
+
+} else if (nhap === "5") {
+  console.log("Cám ơn bạn đã sử dụng chương trình!");
+  break;
+
+} else {
+  console.log("Bạn đã nhập sai cú pháp hãy nhập lại!");
+}
+}
+
+function inramanhinh (){
+  console.log("Danh sách thông tin sách: ");
+  for (let i in book_list){
+    console.log("ID sách :" + book_list[i].id);
+    console.log("tên sách sách :" + book_list[i].name);
+    console.log("tác giả :" + book_list[i].author);
+    console.log("năm xuất bản :" + book_list[i].year);
+    console.log("---------------------------" );
+
+  }
+}
+
+
+</script>
+
+</body>
+
+</html>
